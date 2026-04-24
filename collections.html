@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AURUM — Collections</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cream:#faf8f4; --white:#ffffff; --ink:#0f0e0c; --ink2:#2a2825; --muted:#8a8680;
+  --border:#e4e0da; --gold:#b8972e; --gold2:#d4ad42; --sidebar-w:420px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;overflow-x:hidden;}
+::selection{background:var(--gold);color:#fff;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:#d0ccc5;}
+
+.topbar{background:var(--ink);color:rgba(255,255,255,0.6);font-size:0.72rem;letter-spacing:0.12em;text-align:center;padding:9px 20px;}
+.topbar span{color:var(--gold2);}
+.navbar-aurum{
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:0 40px;height:70px;position:sticky;top:0;z-index:800;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:600;letter-spacing:0.22em;color:var(--ink);text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:10px 18px;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:6px;left:18px;right:18px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform 0.3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+.nav-right{display:flex;align-items:center;gap:6px;}
+.nav-icon-btn{width:40px;height:40px;border:none;background:none;color:var(--muted);font-size:1.05rem;cursor:pointer;border-radius:50%;transition:all 0.2s;position:relative;}
+.nav-icon-btn:hover{background:var(--cream);color:var(--ink);}
+.cart-badge{position:absolute;top:4px;right:4px;background:var(--gold);color:#fff;font-size:0.58rem;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;display:none;}
+
+.page-header{text-align:center;padding:60px 20px 40px;}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;margin-bottom:16px;}
+.page-subtitle{font-size:0.9rem;color:var(--muted);max-width:600px;margin:0 auto;line-height:1.8;}
+
+.collections-grid{padding:20px 40px 60px;display:grid;grid-template-columns:repeat(2,1fr);gap:40px;}
+.collection-card{position:relative;cursor:pointer;overflow:hidden;}
+.collection-image{aspect-ratio:16/9;overflow:hidden;}
+.collection-image img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s;}
+.collection-card:hover .collection-image img{transform:scale(1.05);}
+.collection-info{padding:24px 0;}
+.collection-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;margin-bottom:8px;}
+.collection-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.collection-link{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);text-decoration:none;}
+
+.cart-overlay{position:fixed;inset:0;background:rgba(15,14,12,0.5);z-index:1100;opacity:0;pointer-events:none;transition:opacity 0.35s;}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-sidebar{position:fixed;top:0;right:0;bottom:0;width:var(--sidebar-w);background:var(--white);z-index:1200;transform:translateX(100%);transition:transform 0.4s;display:flex;flex-direction:column;overflow:hidden;}
+.cart-sidebar.open{transform:translateX(0);}
+.cart-header{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cart-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;}
+.cart-close{width:36px;height:36px;border:1px solid var(--border);background:none;cursor:pointer;border-radius:50%;}
+.cart-body{flex:1;overflow-y:auto;padding:0 28px;}
+.cart-footer{padding:20px 28px;border-top:1px solid var(--border);}
+.checkout-btn{width:100%;background:var(--ink);color:#fff;border:none;padding:16px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;}
+.continue-shopping{width:100%;background:none;border:1px solid var(--border);color:var(--muted);padding:12px;cursor:pointer;}
+
+footer{background:var(--ink2);color:rgba(255,255,255,0.4);padding:48px 40px 28px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:0.22em;color:#fff;margin-bottom:10px;}
+.footer-logo span{color:var(--gold2);}
+.footer-tagline{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:28px;}
+.footer-heading{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:14px;}
+.footer-link{display:block;font-size:0.8rem;color:rgba(255,255,255,0.35);text-decoration:none;margin-bottom:8px;}
+.footer-link:hover{color:var(--gold2);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-bottom-text{font-size:0.72rem;}
+
+@media(max-width:768px){
+  .navbar-aurum{padding:0 20px;}
+  .nav-links{display:none;}
+  .collections-grid{grid-template-columns:1fr;padding:20px;}
+  footer{padding:40px 20px 24px;}
+  :root{--sidebar-w:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><div class="cart-title">Your Bag</div><button class="cart-close" onclick="closeCart()"><i class="bi bi-x-lg"></i></button></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-footer"><a href="checkout.html" class="checkout-btn"><i class="bi bi-lock-fill"></i> Checkout</a><button class="continue-shopping" onclick="closeCart()">Continue Shopping</button></div>
+</div>
+
+<div class="topbar">Free worldwide shipping on orders over <span>$150</span> &nbsp;·&nbsp; Use code <span>AURUM20</span> for 20% off</div>
+
+<nav class="navbar-aurum">
+  <a href="index.html" class="nav-logo">AUR<span>U</span>M</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="collections.html" class="active">Collections</a></li>
+    <li><a href="lookbook.html">Lookbook</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="journal.html">Journal</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="account.html" class="nav-icon-btn"><i class="bi bi-person"></i></a>
+    <button class="nav-icon-btn" onclick="openCart()"><i class="bi bi-bag"></i><span class="cart-badge" id="cartBadge">0</span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1 class="page-title">Curated Collections</h1>
+  <p class="page-subtitle">Thoughtfully assembled edits of our most exceptional objects. Each collection tells a story of craftsmanship and design.</p>
+</div>
+
+<section class="collections-grid">
+  <div class="collection-card" onclick="window.location.href='shop.html?cat=Timepieces'">
+    <div class="collection-image"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80" alt="Timepieces"></div>
+    <div class="collection-info"><h3 class="collection-name">The Horology Edit</h3><p class="collection-desc">Mechanical timepieces from independent watchmakers.</p><a href="shop.html?cat=Timepieces" class="collection-link">Explore →</a></div>
+  </div>
+  <div class="collection-card" onclick="window.location.href='shop.html?cat=Leather Goods'">
+    <div class="collection-image"><img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&q=80" alt="Leather"></div>
+    <div class="collection-info"><h3 class="collection-name">Leather Atelier</h3><p class="collection-desc">Full-grain leather goods from family-owned tanneries.</p><a href="shop.html?cat=Leather Goods" class="collection-link">Explore →</a></div>
+  </div>
+  <div class="collection-card" onclick="window.location.href='shop.html?cat=Fragrance'">
+    <div class="collection-image"><img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800&q=80" alt="Fragrance"></div>
+    <div class="collection-info"><h3 class="collection-name">Scent Library</h3><p class="collection-desc">Niche fragrances composed by independent perfumers.</p><a href="shop.html?cat=Fragrance" class="collection-link">Explore →</a></div>
+  </div>
+  <div class="collection-card" onclick="window.location.href='shop.html?cat=Audio'">
+    <div class="collection-image"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80" alt="Audio"></div>
+    <div class="collection-info"><h3 class="collection-name">Acoustic Objects</h3><p class="collection-desc">Audio equipment that prioritises both sound and design.</p><a href="shop.html?cat=Audio" class="collection-link">Explore →</a></div>
+  </div>
+  <div class="collection-card" onclick="window.location.href='shop.html?cat=Writing'">
+    <div class="collection-image"><img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd" alt="Writing"></div>
+    <div class="collection-info"><h3 class="collection-name">Writing Instruments</h3><p class="collection-desc">Fountain pens and accessories from heritage manufacturers.</p><a href="shop.html?cat=Writing" class="collection-link">Explore →</a></div>
+  </div>
+  <div class="collection-card" onclick="window.location.href='shop.html?cat=Eyewear'">
+    <div class="collection-image"><img src="https://images.unsplash.com/photo-1508296695146-257a814070b4" alt="Eyewear"></div>
+    <div class="collection-info"><h3 class="collection-name">Optical Atelier</h3><p class="collection-desc">Handcrafted eyewear from Japanese and Italian artisans.</p><a href="shop.html?cat=Eyewear" class="collection-link">Explore →</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="footer-logo">AUR<span>U</span>M</div>
+      <div class="footer-tagline">Curated Objects of Permanence</div>
+      <p style="font-size:0.8rem;line-height:1.75;">We believe in fewer, better things.</p>
+    </div>
+    <div class="col-6 col-md-2"><div class="footer-heading">Shop</div><a href="shop.html" class="footer-link">All Objects</a><a href="shop.html?cat=Timepieces" class="footer-link">Timepieces</a></div>
+    <div class="col-6 col-md-2"><div class="footer-heading">Company</div><a href="about.html" class="footer-link">Our Story</a><a href="journal.html" class="footer-link">Journal</a></div>
+    <div class="col-6 col-md-2"><div class="footer-heading">Support</div><a href="#" class="footer-link">Contact</a><a href="#" class="footer-link">Returns</a></div>
+    <div class="col-6 col-md-2"><div class="footer-heading">Follow</div><a href="#" class="footer-link">Instagram</a><a href="#" class="footer-link">Pinterest</a></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-bottom-text">&copy; 2025 Aurum Curated. All rights reserved.</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>
+let cart = JSON.parse(localStorage.getItem('aurum_cart') || '[]');
+function updateCartUI(){ const c=cart.reduce((s,x)=>s+x.qty,0); c>0?$('#cartBadge').text(c).show():$('#cartBadge').hide(); }
+function openCart(){$('#cartSidebar,#cartOverlay').addClass('open'); $('body').css('overflow','hidden');}
+function closeCart(){$('#cartSidebar,#cartOverlay').removeClass('open'); $('body').css('overflow','');}
+$(updateCartUI);
+</script>
+</body>
+</html>

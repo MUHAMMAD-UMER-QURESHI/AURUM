@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AURUM — Checkout</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cream:#faf8f4; --white:#ffffff; --ink:#0f0e0c; --ink2:#2a2825; --muted:#8a8680;
+  --border:#e4e0da; --gold:#b8972e; --gold2:#d4ad42; --green:#2e7d52;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);}
+::selection{background:var(--gold);color:#fff;}
+.topbar{background:var(--ink);color:rgba(255,255,255,0.6);font-size:0.72rem;text-align:center;padding:9px 20px;}
+.topbar span{color:var(--gold2);}
+.navbar-aurum{
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:0 40px;height:70px;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:600;letter-spacing:0.22em;color:var(--ink);text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;list-style:none;}
+.nav-links a{font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:10px 18px;}
+.nav-right{display:flex;gap:6px;}
+
+.checkout-container{max-width:1000px;margin:40px auto;padding:0 20px;}
+.checkout-grid{display:grid;grid-template-columns:1fr 380px;gap:40px;}
+.checkout-form{background:var(--white);padding:30px;}
+.form-section{margin-bottom:30px;}
+.form-section h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:20px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:6px;}
+.form-group input, .form-group select{width:100%;padding:12px;border:1px solid var(--border);background:var(--cream);}
+.order-summary{background:var(--white);padding:30px;height:fit-content;}
+.summary-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:20px;}
+.summary-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.summary-item img{width:60px;height:60px;object-fit:cover;}
+.summary-details h4{font-size:0.9rem;}
+.summary-totals{margin-top:20px;}
+.summary-row{display:flex;justify-content:space-between;padding:8px 0;}
+.summary-total{font-weight:600;border-top:1px solid var(--border);margin-top:10px;padding-top:16px;}
+.place-order-btn{width:100%;background:var(--ink);color:#fff;border:none;padding:16px;text-transform:uppercase;letter-spacing:0.15em;font-size:0.75rem;cursor:pointer;}
+.place-order-btn:hover{background:var(--gold);}
+.success-message{text-align:center;padding:60px;display:none;}
+.success-message i{font-size:4rem;color:var(--green);margin-bottom:20px;}
+.success-message h2{font-family:'Cormorant Garamond',serif;font-size:2rem;}
+
+footer{background:var(--ink2);color:rgba(255,255,255,0.4);padding:48px 40px 28px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);margin-top:36px;padding-top:20px;text-align:center;}
+
+@media(max-width:768px){
+  .navbar-aurum{padding:0 20px;}
+  .nav-links{display:none;}
+  .checkout-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">Free worldwide shipping on orders over <span>$150</span></div>
+
+<nav class="navbar-aurum">
+  <a href="index.html" class="nav-logo">AUR<span>U</span>M</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="collections.html">Collections</a></li>
+    <li><a href="lookbook.html">Lookbook</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="journal.html">Journal</a></li>
+  </ul>
+  <div class="nav-right"></div>
+</nav>
+
+<div class="checkout-container">
+  <div class="checkout-grid" id="checkoutContent">
+    <div class="checkout-form">
+      <div class="form-section"><h3>Shipping Information</h3>
+        <div class="form-row"><div class="form-group"><label>First Name</label><input value="James"></div><div class="form-group"><label>Last Name</label><input value="Harrison"></div></div>
+        <div class="form-group"><label>Email</label><input value="james@example.com"></div>
+        <div class="form-group"><label>Address</label><input value="123 Curated Lane"></div>
+        <div class="form-row"><div class="form-group"><label>City</label><input value="New York"></div><div class="form-group"><label>Postal Code</label><input value="10001"></div></div>
+        <div class="form-group"><label>Country</label><select><option>United States</option></select></div>
+      </div>
+      <div class="form-section"><h3>Payment Method</h3>
+        <div class="form-group"><label>Card Number</label><input value="4242 4242 4242 4242"></div>
+        <div class="form-row"><div class="form-group"><label>Expiry</label><input value="12/28"></div><div class="form-group"><label>CVC</label><input value="123"></div></div>
+      </div>
+      <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+    </div>
+    <div class="order-summary">
+      <h3 class="summary-title">Order Summary</h3>
+      <div id="orderItems"></div>
+      <div class="summary-totals"><div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal">$1,290</span></div><div class="summary-row"><span>Shipping</span><span>Free</span></div><div class="summary-total summary-row"><span>Total</span><span id="checkoutTotal">$1,290</span></div></div>
+    </div>
+  </div>
+  <div class="success-message" id="successMessage"><i class="bi bi-check-circle-fill"></i><h2>Order Confirmed!</h2><p style="color:var(--muted);margin-bottom:30px;">Thank you for your purchase.</p><a href="index.html" class="place-order-btn" style="display:inline-block;width:auto;padding:14px 40px;text-decoration:none;">Return to Home</a></div>
+</div>
+
+<footer>
+  <div class="footer-bottom"><span class="footer-bottom-text">&copy; 2025 Aurum Curated. All rights reserved.</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>
+const PRODUCTS = [{id:1,name:"Meridian Automatic",brand:"Atelier Montre",price:1290,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&q=80"}];
+let cart = JSON.parse(localStorage.getItem('aurum_cart') || '[{"id":1,"name":"Meridian Automatic","brand":"Atelier Montre","price":1290,"image":"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&q=80","qty":1}]');
+
+function renderOrderSummary(){
+  let html='', subtotal=0;
+  $.each(cart, (i,item)=>{ const p=PRODUCTS.find(x=>x.id===item.id)||item; const itemTotal=p.price*item.qty; subtotal+=itemTotal;
+    html+='<div class="summary-item"><img src="'+p.image+'"><div class="summary-details"><h4>'+p.name+'</h4><p>Qty: '+item.qty+'</p></div><div>$'+itemTotal+'</div></div>';
+  });
+  $('#orderItems').html(html||'<p>Your cart is empty</p>'); $('#checkoutSubtotal,#checkoutTotal').text('$'+subtotal.toLocaleString());
+}
+function placeOrder(){ $('#checkoutContent').hide(); $('#successMessage').show(); localStorage.setItem('aurum_cart','[]'); }
+$(renderOrderSummary);
+</script>
+</body>
+</html>
